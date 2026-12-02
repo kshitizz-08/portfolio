@@ -20,7 +20,7 @@
       --border-strong: #d3d3ce;
       --accent: #2383e2;
       --accent-soft: #eef5fc;
-      --cover-grad: linear-gradient(120deg, #dbeafe 0%, #ede9fe 52%, #fce7f3 100%);
+      --cover-grad: linear-gradient(120deg, #17b7e3 0%, #6dd5ed 40%, #eef5f8 75%, #dcead8 100%);
       --callout-bg: #f6f7f9;
       --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
       --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.06);
@@ -52,7 +52,7 @@
       --border-strong: #3d3d3d;
       --accent: #529cca;
       --accent-soft: rgba(82, 156, 202, 0.16);
-      --cover-grad: linear-gradient(120deg, #1e293b 0%, #2e2652 52%, #3a2335 100%);
+      --cover-grad: linear-gradient(120deg, #0d2136 0%, #152b42 45%, #19222b 80%, #18231c 100%);
       --callout-bg: #222222;
       --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
       --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
@@ -262,24 +262,53 @@
 
     /* Cover Banner */
     .cover {
-      height: 152px;
+      height: 290px;
       background: var(--cover-grad);
       border-bottom: 1px solid var(--border);
       position: relative;
+      z-index: 1;
       overflow: hidden;
+      display: flex;
+      justify-content: center;
+    }
+
+    .cover-inner {
+      width: 100%;
+      max-width: 920px;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    .cover-img {
+      height: 100%;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+      display: block;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+      user-select: none;
+      pointer-events: none;
+    }
+
+    html[data-theme="dark"] .cover-img {
+      opacity: 0.88;
+      filter: brightness(0.88) contrast(1.05);
     }
 
     .cover::after {
       content: "";
       position: absolute;
       inset: 0;
-      background-image: radial-gradient(rgba(31, 35, 40, 0.06) 1px, transparent 1px);
-      background-size: 20px 20px;
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.02) 0%, rgba(0, 0, 0, 0.14) 100%);
       pointer-events: none;
     }
 
     html[data-theme="dark"] .cover::after {
-      background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+      background: linear-gradient(to bottom, rgba(15, 23, 35, 0.12) 0%, rgba(15, 23, 35, 0.36) 100%);
     }
 
     /* Main Document Container */
@@ -293,6 +322,7 @@
     /* Overlapping Avatar / Document Header */
     .doc-header {
       position: relative;
+      z-index: 2;
       margin-top: -36px;
       margin-bottom: 24px;
     }
@@ -1009,7 +1039,15 @@
       }
 
       .cover {
-        height: 112px;
+        height: auto;
+      }
+
+      .cover-img {
+        width: 100%;
+        height: auto;
+        object-fit: cover;
+        -webkit-mask-image: none;
+        mask-image: none;
       }
 
       .prop-row {
@@ -1069,8 +1107,12 @@
     <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
   </header>
 
-  <!-- Cover Gradient -->
-  <div class="cover" aria-hidden="true"></div>
+  <!-- College Campus Cover Banner -->
+  <div class="cover">
+    <div class="cover-inner">
+      <img src="./mit-campus.jpeg" alt="MIT ADT University Pune Campus" class="cover-img" />
+    </div>
+  </div>
 
   <!-- Main Page Document -->
   <main class="doc">
